@@ -27,6 +27,7 @@ const CLIENTES: Cliente[] = [
   { nombre: 'Nutrivida', rubro: 'Nutrición', icono: '🥗', logo: '/clientes/nutrivida.webp' },
   { nombre: 'Creative Design', rubro: 'Imprenta y diseño', icono: '🎨', logo: '/clientes/creative-design.webp' },
   { nombre: 'Licorería Don Omar', rubro: 'Licorería', icono: '🍾', logo: '/clientes/licoreria-don-omar.webp' },
+  { nombre: 'Yessica Tortas', rubro: 'Pastelería', icono: '🎂', logo: '/clientes/yessica-tortas.webp' },
 ]
 
 /*
