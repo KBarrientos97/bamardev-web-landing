@@ -11,17 +11,20 @@ interface Cliente {
   logo: string
   /** Logo apaisado: la tarjeta le da más ancho. */
   ancho?: boolean
+  /** Con cuántos locales trabaja, para los que tienen varios. */
+  sucursales?: number
 }
 
 /*
-  Negocios que ya trabajan con BamarDev (dic-2026). Sólo nombre, rubro y logo:
-  sin enlaces ni datos del negocio, por decisión del dueño. Para sumar uno: su
+  Negocios que ya trabajan con BamarDev (dic-2026). Nombre, rubro, logo y, si
+  tiene varios locales, cuántos: sin enlaces ni otros datos del negocio, por
+  decisión del dueño. Para sumar uno: su
   logo en public/clientes/ y una línea acá; la cinta se alarga sola.
 */
 const CLIENTES: Cliente[] = [
   { nombre: 'Pollos Don Omar', rubro: 'Restaurante', icono: '🍽️', logo: '/clientes/pollos-don-omar.webp' },
   { nombre: 'La Tacada', rubro: 'Billar y Bar', icono: '🎱', logo: '/clientes/la-tacada.webp' },
-  { nombre: 'El Ganadero JF', rubro: 'Postres', icono: '🍨', logo: '/clientes/el-ganadero-jf.webp' },
+  { nombre: 'El Ganadero JF', rubro: 'Postres', icono: '🍨', logo: '/clientes/el-ganadero-jf.webp', sucursales: 4 },
   { nombre: 'Pollos Tío Fabio', rubro: 'Restaurante', icono: '🍽️', logo: '/clientes/pollos-tio-fabio.webp' },
   { nombre: 'Tattoos Drick Academy', rubro: 'Academia de tatuajes', icono: '🖋️', logo: '/clientes/tattoos-drick-academy.webp', ancho: true },
   { nombre: 'Nutrivida', rubro: 'Nutrición', icono: '🥗', logo: '/clientes/nutrivida.webp' },
@@ -79,10 +82,18 @@ function Tarjeta({ c, oculta, movil = false }: { c: Cliente; oculta: boolean; mo
 
       <div className="relative min-w-0">
         <p className="text-lg font-extrabold leading-tight tracking-tight text-slate-900 sm:whitespace-nowrap">{c.nombre}</p>
-        <p className="mt-2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-50 py-1 pl-2 pr-3 text-xs font-bold text-brand-700 ring-1 ring-brand-200/70">
-          <span aria-hidden className="text-sm leading-none">{c.icono}</span>
-          {c.rubro}
-        </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          <p className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-50 py-1 pl-2 pr-3 text-xs font-bold text-brand-700 ring-1 ring-brand-200/70">
+            <span aria-hidden className="text-sm leading-none">{c.icono}</span>
+            {c.rubro}
+          </p>
+          {c.sucursales && (
+            <p className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-slate-900 py-1 pl-2 pr-3 text-xs font-bold text-white">
+              <span aria-hidden className="text-sm leading-none">📍</span>
+              {c.sucursales} sucursales
+            </p>
+          )}
+        </div>
       </div>
     </li>
   )
