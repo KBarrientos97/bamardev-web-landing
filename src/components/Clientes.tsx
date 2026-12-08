@@ -14,7 +14,7 @@ interface Cliente {
 }
 
 /*
-  Negocios que ya trabajan con BamarDev (nov-2026). Sólo nombre, rubro y logo:
+  Negocios que ya trabajan con BamarDev (dic-2026). Sólo nombre, rubro y logo:
   sin enlaces ni datos del negocio, por decisión del dueño. Para sumar uno: su
   logo en public/clientes/ y una línea acá; la cinta se alarga sola.
 */
@@ -24,14 +24,17 @@ const CLIENTES: Cliente[] = [
   { nombre: 'El Ganadero JF', rubro: 'Postres', icono: '🍨', logo: '/clientes/el-ganadero-jf.webp' },
   { nombre: 'Pollos Tío Fabio', rubro: 'Restaurante', icono: '🍽️', logo: '/clientes/pollos-tio-fabio.webp' },
   { nombre: 'Tattoos Drick Academy', rubro: 'Academia de tatuajes', icono: '🖋️', logo: '/clientes/tattoos-drick-academy.webp', ancho: true },
+  { nombre: 'Nutrivida', rubro: 'Nutrición', icono: '🥗', logo: '/clientes/nutrivida.webp' },
+  { nombre: 'Creative Design', rubro: 'Imprenta y diseño', icono: '🎨', logo: '/clientes/creative-design.webp' },
+  { nombre: 'Licorería Don Omar', rubro: 'Licorería', icono: '🍾', logo: '/clientes/licoreria-don-omar.webp' },
 ]
 
 /*
   La cinta avanza UNA tarjeta cada CADA_MS y vuelve a empezar sin que se note: la
   lista se repite varias veces y, al completar una vuelta (N pasos), salta sin
   animación al inicio, que se ve idéntico. En escritorio la ventana mide a lo sumo
-  lo que una vuelta de tarjetas (se mide en el DOM): en pantallas grandes se ven
-  los 5 negocios a la vez y nunca el mismo dos veces, sólo uno que sale mientras
+  lo que una vuelta de tarjetas (se mide en el DOM): en pantallas muy anchas se ven
+  todos los negocios a la vez y nunca el mismo dos veces, sólo uno que sale mientras
   su copia entra por el otro lado.
 */
 const REPETICIONES = 5
