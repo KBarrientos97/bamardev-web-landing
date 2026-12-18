@@ -15,6 +15,7 @@ import {
 } from '../components/EscenasFnAgenda'
 import { EscenaFnSupervisionBillar, EscenaFnReservasBillar, EscenaFnPantallaSalon } from '../components/EscenasFnBillar'
 import { EscenaFnInscripcionWeb, EscenaFnCuotas, EscenaFnGrupos, EscenaFnAsistencia } from '../components/EscenasFnAcademia'
+import { EscenaFnPedidosTorta } from '../components/EscenasPasteleriaMascotas'
 
 /*
   Las funciones que muestra la página /rubros, cada una con su animación.
@@ -76,6 +77,11 @@ export const FUNCIONES: Record<ClaveFuncion, Funcion> = {
     titulo: 'Encargos',
     texto: 'Lo que el cliente pidió y no había queda anotado; cuando llega la mercadería, el encargo pasa a «Llegó» y le avisás por WhatsApp.',
     Escena: EscenaFnEncargos,
+  },
+  pedidostorta: {
+    titulo: 'Pedidos por encargo',
+    texto: 'Anotás la torta con su tamaño, el día y la hora de entrega, y cobrás el anticipo. El comprobante le llega al cliente por WhatsApp como imagen y el saldo se cobra al entregar.',
+    Escena: EscenaFnPedidosTorta,
   },
   peso: {
     titulo: 'Venta por kilo, litro o metro',
@@ -217,6 +223,8 @@ export const EXTRAS: Record<ClaveExtra, { emoji: string; texto: string }> = {
   cobranza: { emoji: '💬', texto: 'Cobranza de cuotas por WhatsApp con QR' },
   notas: { emoji: '📊', texto: 'Notas y asistencia de cada alumno' },
   planilla: { emoji: '🧾', texto: 'Planilla de pago de los docentes' },
+  preciolibre: { emoji: '✍️', texto: 'Extras con precio libre: velas, dedicatorias o decoraciones a pedido' },
+  marcado: { emoji: '📍', texto: 'Marcado de asistencia del personal con QR y ubicación*' },
 }
 
 /**

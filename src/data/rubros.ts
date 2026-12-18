@@ -37,6 +37,7 @@ export type ClaveFuncion =
   | 'inventario'
   | 'lotes'
   | 'encargos'
+  | 'pedidostorta'
   | 'peso'
   | 'sucursales'
   | 'catalogoweb'
@@ -84,6 +85,8 @@ export type ClaveExtra =
   | 'cobranza'
   | 'notas'
   | 'planilla'
+  | 'preciolibre'
+  | 'marcado'
 
 export interface RubroLanding {
   /** Para el enlace: /rubros#panaderia. */
@@ -163,7 +166,9 @@ export const RUBROS: RubroLanding[] = [
     modo: 'ventas',
     grupo: 'comida',
     emoji: '🥐',
-    nombre: 'Panaderías y pastelerías',
+    // Era «Panaderías y pastelerías» hasta que la pastelería tuvo rubro propio
+    // (PASTELERIA, 17-dic-2026): la de abajo, con tamaños y encargos.
+    nombre: 'Panaderías',
     lema: 'El pan del día, las tortas y lo que te cuesta hacerlos.',
     descripcion:
       'Vendé el pan del día en segundos, por unidad o por docena, y cargá las tortas y masitas con su receta: el sistema descuenta la harina, el azúcar y los huevos con cada venta y te dice cuánto te cuesta cada producto. Tu página recibe los pedidos de tortas con delivery o para recoger.',
@@ -173,10 +178,34 @@ export const RUBROS: RubroLanding[] = [
       'Insumos y recetas: harina, azúcar y huevos descontados al vender',
       'Tu página para que te pidan tortas, con delivery o para recoger',
     ],
-    quienEscribe: 'tengo una panadería o pastelería',
+    quienEscribe: 'tengo una panadería',
     escena: 'panaderia',
     funciones: ['menutv', 'catalogoweb', 'inventario', 'delivery', 'fiado', 'sucursales', 'reportes', 'offline', 'roles'],
     extras: ['insumos', 'pagina', 'combos', 'sucursales'],
+  },
+  {
+    // Rubro propio (PLAN-TORTAS), no la variante de restaurante: tamaños,
+    // precio libre y pedidos por encargo sólo existen acá. Sin página ni
+    // delivery en la lista: arranca con lo básico y la tienda todavía no sabe
+    // de tamaños; tampoco «sin internet», que la pastelería no tiene todavía.
+    clave: 'pasteleria',
+    modo: 'ventas',
+    grupo: 'comida',
+    emoji: '🎂',
+    nombre: 'Pastelerías',
+    lema: 'Cada torta con su tamaño y cada encargo con su anticipo.',
+    descripcion:
+      'Armás la tabla de precios por tamaño (para 10, 15 o 20 personas) y al vender sólo elegís el tamaño. Los encargos quedan con su fecha de entrega y su anticipo, el comprobante le llega al cliente por WhatsApp como imagen y el saldo se cobra al entregar. Los extras van con precio libre y los combos descuentan del stock lo que llevan.',
+    alta: 'PASTELERIA',
+    puntos: [
+      'Venta por tamaños: el precio de cada torta para 10, 15 o 20 personas',
+      'Pedidos por encargo con anticipo, fecha de entrega y comprobante por WhatsApp',
+      'Extras con precio libre, caja con arqueo y stock de lo que vendés en vitrina',
+    ],
+    quienEscribe: 'tengo una pastelería',
+    escena: 'pasteleria',
+    funciones: ['pedidostorta', 'inventario', 'reportes', 'roles'],
+    extras: ['preciolibre', 'combos', 'qr'],
   },
   {
     clave: 'heladeria',
@@ -593,6 +622,31 @@ export const RUBROS: RubroLanding[] = [
     enInicio: true,
     funciones: ['agendaunas', 'reserva', 'comisiones', 'reportes', 'roles', 'offline'],
     extras: ['reservas', 'comisiones', 'paquetes', 'ficha'],
+  },
+  {
+    // Un solo rubro (MASCOTAS, vertical Belleza, 17-dic-2026) para estética,
+    // veterinaria, pet shop y guardería: el alta ofrece cada una como variante.
+    // Hereda la agenda y la reserva de la peluquería; las jaulas y la ficha
+    // clínica todavía no existen, así que no se nombran.
+    clave: 'mascotas',
+    modo: 'agenda',
+    grupo: 'agenda',
+    emoji: '🐾',
+    nombre: 'Mascotas y veterinarias',
+    lema: 'Estética, veterinaria, pet shop o guardería: turnos, anticipos y productos.',
+    descripcion:
+      'El dueño de la mascota elige el servicio y el horario desde tu página y paga el anticipo o el total con QR; vos aprobás el comprobante y el turno queda en la agenda de cada profesional. En el mostrador vendés champú, accesorios y alimento con su stock, y al cerrar el día tenés la caja y los reportes.',
+    alta: 'MASCOTAS',
+    puntos: [
+      'Agenda por profesional y reservas online desde tu página*',
+      'Anticipo o pago completo por QR, con comprobante que vos aprobás*',
+      'Venta de champú, accesorios y alimento con su stock',
+    ],
+    quienEscribe: 'tengo un negocio de mascotas',
+    escena: 'mascotas',
+    enInicio: true,
+    funciones: ['reserva', 'inventario', 'catalogoweb', 'comisiones', 'reportes', 'roles', 'offline'],
+    extras: ['reservas', 'comisiones', 'marcado', 'qr'],
   },
 
   // ── Educación ───────────────────────────────────────────────────────────────

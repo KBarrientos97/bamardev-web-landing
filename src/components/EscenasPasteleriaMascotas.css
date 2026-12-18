@@ -1,0 +1,320 @@
+/*
+  Keyframes propios de las escenas de la pastelería y de las mascotas, y de la
+  función de pedidos por encargo (EscenasPasteleriaMascotas.tsx). Sólo
+  transform y opacity. Todo vive dentro de `.escena`, así que las pausas fuera
+  de pantalla y "reducir movimiento" ya vienen de index.css.
+  Ojo: `.escena svg *` fija transform-origin al centro (especificidad 0,1,1);
+  las clases que necesitan otro pivote se escriben como `.escena .clase`.
+
+  Ciclo maestro: 6,5 s, igual que el aviso (esc-chip), que asoma al 10 %: lo
+  que lo "causa" (la vela que cae, el «Reservar») pasa al final del ciclo
+  anterior. Cada keyframe termina con el mismo valor con que empieza: el bucle
+  no da tirón.
+*/
+
+/* ================================================================== */
+/*  PASTELERÍA                                                         */
+/* ================================================================== */
+
+/* respiración del conjunto (2 px) y de la sombra de la torta */
+@keyframes esc-paste-flota {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes esc-paste-sombra {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.96); }
+}
+
+/*
+  La marca de la tabla de tamaños. Sin animación queda en 20 personas (su lugar en el SVG):
+  0–16 %   en 20, con la torta completa y el aviso del encargo
+  22–46 %  vuelve a 10 (la torta queda en un piso)
+  52–72 %  baja a 15 (suma el segundo piso)
+  78–100 % baja a 20 (suma el tercero y cae la vela)
+*/
+@keyframes esc-paste-marca {
+  0%, 16% { transform: translateY(0); }
+  22%, 46% { transform: translateY(-28px); }
+  52%, 72% { transform: translateY(-14px); }
+  78%, 100% { transform: translateY(0); }
+}
+
+/* los pisos que suma cada tamaño: se van juntos al 16 % y vuelven con un rebote */
+@keyframes esc-paste-piso2 {
+  0%, 16% { transform: scale(1); opacity: 1; }
+  21% { transform: scale(0.6); opacity: 0; }
+  51% { transform: scale(0.6); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  56%, 100% { transform: scale(1); opacity: 1; }
+}
+@keyframes esc-paste-piso3 {
+  0%, 16% { transform: scale(1); opacity: 1; }
+  21% { transform: scale(0.6); opacity: 0; }
+  75% { transform: scale(0.6); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  80%, 100% { transform: scale(1); opacity: 1; }
+}
+/* la vela cae sobre la torta, se aplasta apenas y queda */
+@keyframes esc-paste-vela {
+  0%, 16% { transform: translateY(0) scaleY(1); opacity: 1; }
+  21% { opacity: 0; }
+  86% { transform: translateY(-16px) scaleY(1); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4); }
+  88% { opacity: 1; }
+  91% { transform: translateY(0) scaleY(0.88); }
+  94%, 100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+/* el renglón del extra: vacío mientras se elige el tamaño, con la vela cuando cae */
+@keyframes esc-paste-extra {
+  0%, 16% { opacity: 1; }
+  21%, 88% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+@keyframes esc-paste-extra-vacio {
+  0%, 16% { opacity: 0; }
+  21%, 88% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+/* el número de personas, al compás de la marca */
+@keyframes esc-paste-n10 {
+  0%, 17% { opacity: 0; }
+  22%, 49% { opacity: 1; }
+  53%, 100% { opacity: 0; }
+}
+@keyframes esc-paste-n15 {
+  0%, 49% { opacity: 0; }
+  53%, 74% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+@keyframes esc-paste-n20 {
+  0%, 17% { opacity: 1; }
+  21%, 74% { opacity: 0; }
+  78%, 100% { opacity: 1; }
+}
+
+/* aro y destellos del encargo, cuando llega el aviso */
+@keyframes esc-paste-aro {
+  0%, 2% { transform: scale(0.45); opacity: 0; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  4% { transform: scale(0.6); opacity: 0.85; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  20%, 100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes esc-paste-chispa {
+  0%, 3% { transform: scale(0) rotate(0deg); opacity: 0; }
+  7% { transform: scale(1) rotate(45deg); opacity: 1; }
+  16%, 100% { transform: scale(0.4) rotate(90deg); opacity: 0; }
+}
+
+/* el brillo que recorre el vidrio de la vitrina */
+@keyframes esc-paste-brillo {
+  0%, 40% { transform: translateX(0); opacity: 0; }
+  44% { opacity: 1; }
+  70% { transform: translateX(var(--d, 100px)); opacity: 1; }
+  74%, 100% { transform: translateX(var(--d, 100px)); opacity: 0; }
+}
+
+.esc-paste-flota { animation: esc-paste-flota 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.esc-paste-sombra { animation: esc-paste-sombra 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.esc-paste-marca { animation: esc-paste-marca 6.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.escena .esc-paste-piso2 { animation: esc-paste-piso2 6.5s ease-out infinite; transform-origin: 50% 100%; }
+.escena .esc-paste-piso3 { animation: esc-paste-piso3 6.5s ease-out infinite; transform-origin: 50% 100%; }
+.escena .esc-paste-vela { animation: esc-paste-vela 6.5s ease-out infinite; transform-origin: 50% 100%; }
+.esc-paste-extra { animation: esc-paste-extra 6.5s ease-in-out infinite; }
+.esc-paste-extra-vacio { animation: esc-paste-extra-vacio 6.5s ease-in-out infinite; }
+.esc-paste-n10 { animation: esc-paste-n10 6.5s ease-in-out infinite; }
+.esc-paste-n15 { animation: esc-paste-n15 6.5s ease-in-out infinite; }
+.esc-paste-n20 { animation: esc-paste-n20 6.5s ease-in-out infinite; }
+.esc-paste-aro { animation: esc-paste-aro 6.5s infinite; }
+.esc-paste-chispa { animation: esc-paste-chispa 6.5s infinite; }
+.esc-paste-brillo { animation: esc-paste-brillo 6.5s ease-in-out infinite; }
+
+/* ================================================================== */
+/*  MASCOTAS                                                           */
+/* ================================================================== */
+
+/* el celular flota y su sombra lo acompaña */
+@keyframes esc-masc-tel {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes esc-masc-sombra {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.92); }
+}
+
+/*
+  La reserva, en el ciclo del aviso:
+  76–84 %  se eligen las 10:00
+  88–94 %  se toca «Reservar»
+  95–14 %  «¡Reservado!» con el comprobante enviado (el aviso llega al 10 %)
+  20 %     el celular vuelve a la pantalla de reservar
+*/
+@keyframes esc-masc-hora {
+  0%, 18% { transform: scale(1); opacity: 1; }
+  22%, 76% { transform: scale(1); opacity: 0; }
+  80% { transform: scale(1.15); opacity: 1; }
+  84%, 100% { transform: scale(1); opacity: 1; }
+}
+@keyframes esc-masc-boton {
+  0%, 88% { transform: scale(1); }
+  91% { transform: scale(0.92); }
+  94%, 100% { transform: scale(1); }
+}
+@keyframes esc-masc-toque {
+  0%, 89% { transform: scale(0.4); opacity: 0; }
+  91% { transform: scale(0.8); opacity: 0.9; }
+  98%, 100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes esc-masc-listo {
+  0%, 14% { opacity: 1; }
+  20%, 94% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+
+/* el perro: la cabeza se ladea, las orejas aletean, parpadea y mueve la cola */
+@keyframes esc-masc-cabeza {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes esc-masc-oreja-i {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes esc-masc-oreja-d {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg); }
+}
+@keyframes esc-masc-ojo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes esc-masc-cola {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(14deg); }
+}
+
+/* burbujas que suben de la bañera y gotas de la ducha */
+@keyframes esc-masc-burbuja {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translate(var(--dx, 0), -56px) scale(1.15); opacity: 0; }
+}
+@keyframes esc-masc-gota {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(var(--dx, 0), 18px); opacity: 0; }
+}
+
+/* la pelota del estante da dos saltitos */
+@keyframes esc-masc-pelota {
+  0%, 34%, 100% { transform: translateY(0); }
+  10% { transform: translateY(-7px); }
+  20% { transform: translateY(0); }
+  27% { transform: translateY(-3px); }
+}
+
+/* las huellas que se marcan y se borran */
+@keyframes esc-masc-huella {
+  0% { transform: scale(0.6); opacity: 0; }
+  10% { transform: scale(1); opacity: 0.4; }
+  60% { opacity: 0.4; }
+  80%, 100% { transform: scale(1); opacity: 0; }
+}
+
+.esc-masc-tel { animation: esc-masc-tel 4.6s ease-in-out infinite; }
+.esc-masc-sombra { animation: esc-masc-sombra 4.6s ease-in-out infinite; }
+.esc-masc-hora { animation: esc-masc-hora 6.5s ease-out infinite; }
+.esc-masc-boton { animation: esc-masc-boton 6.5s ease-in-out infinite; }
+.esc-masc-toque { animation: esc-masc-toque 6.5s ease-out infinite; }
+.esc-masc-listo { animation: esc-masc-listo 6.5s ease-in-out infinite; }
+.escena .esc-masc-cabeza { animation: esc-masc-cabeza 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.escena .esc-masc-oreja-i { animation: esc-masc-oreja-i 1.6s ease-in-out infinite; transform-origin: 70% 0%; }
+.escena .esc-masc-oreja-d { animation: esc-masc-oreja-d 1.6s ease-in-out infinite; transform-origin: 30% 0%; }
+.esc-masc-ojo { animation: esc-masc-ojo 4s ease-in-out infinite; }
+.escena .esc-masc-cola { animation: esc-masc-cola 0.7s ease-in-out infinite; transform-origin: 0% 100%; }
+.esc-masc-burbuja { animation: esc-masc-burbuja 3.4s ease-out infinite; }
+.esc-masc-gota { animation: esc-masc-gota 1.1s ease-in infinite; }
+.esc-masc-pelota { animation: esc-masc-pelota 3.2s ease-out infinite; }
+.esc-masc-huella { animation: esc-masc-huella 3s ease-out infinite; }
+
+/* ================================================================== */
+/*  FUNCIÓN: PEDIDOS POR ENCARGO                                       */
+/* ================================================================== */
+
+/*
+  6,5 s: entra el pedido con su anticipo (6–17 %), llega el comprobante al
+  celular (20–27 %), «hoy» avanza hasta el sábado (40–54 %), se entrega
+  (58–66 %) y todo vuelve a empezar (90–100 %).
+*/
+@keyframes esc-pedt-flota {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes esc-pedt-fila {
+  0%, 6% { transform: translateX(-8px); opacity: 0; }
+  12% { transform: translateX(0); opacity: 1; }
+  90% { transform: translateX(0); opacity: 1; }
+  96%, 100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes esc-pedt-punto {
+  0%, 10% { transform: scale(0); }
+  14% { transform: scale(1.2); }
+  17%, 90% { transform: scale(1); }
+  96%, 100% { transform: scale(0); }
+}
+@keyframes esc-pedt-imagen {
+  0%, 20% { transform: translateY(6px) scale(0.92); opacity: 0; }
+  27% { transform: translateY(0) scale(1); opacity: 1; }
+  90% { transform: translateY(0) scale(1); opacity: 1; }
+  96%, 100% { transform: translateY(0) scale(1); opacity: 0; }
+}
+@keyframes esc-pedt-hoy {
+  0%, 40% { transform: translateX(0); }
+  45%, 49% { transform: translateX(34px); }
+  54%, 90% { transform: translateX(68px); }
+  96%, 100% { transform: translateX(0); }
+}
+@keyframes esc-pedt-anticipo {
+  0%, 58% { opacity: 1; }
+  61%, 94% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+@keyframes esc-pedt-entregado {
+  0%, 58% { transform: scale(0.8); opacity: 0; }
+  62% { transform: scale(1.1); opacity: 1; }
+  65%, 94% { transform: scale(1); opacity: 1; }
+  97%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes esc-pedt-flash {
+  0%, 58% { opacity: 0; }
+  61% { opacity: 1; }
+  72%, 100% { opacity: 0; }
+}
+/* la caja salta cuando se entrega, y su sombra se achica */
+@keyframes esc-pedt-caja {
+  0%, 57%, 100% { transform: translateY(0) scale(1, 1); }
+  60% { transform: translateY(-7px) scale(1, 1); }
+  63% { transform: translateY(0) scale(1.06, 0.94); }
+  66% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes esc-pedt-sombra {
+  0%, 57%, 100% { transform: scaleX(1); }
+  60% { transform: scaleX(0.8); }
+  63% { transform: scaleX(1); }
+}
+@keyframes esc-pedt-chispa {
+  0%, 60% { transform: scale(0) rotate(0deg); opacity: 0; }
+  64% { transform: scale(1) rotate(45deg); opacity: 1; }
+  74%, 100% { transform: scale(0.4) rotate(90deg); opacity: 0; }
+}
+
+.esc-pedt-flota { animation: esc-pedt-flota 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.esc-pedt-fila { animation: esc-pedt-fila 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.esc-pedt-punto { animation: esc-pedt-punto 6.5s ease-out infinite; }
+.esc-pedt-imagen { animation: esc-pedt-imagen 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.esc-pedt-hoy { animation: esc-pedt-hoy 6.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.esc-pedt-anticipo { animation: esc-pedt-anticipo 6.5s ease-in-out infinite; }
+.esc-pedt-entregado { animation: esc-pedt-entregado 6.5s ease-out infinite; }
+.esc-pedt-flash { animation: esc-pedt-flash 6.5s ease-out infinite; }
+.escena .esc-pedt-caja { animation: esc-pedt-caja 6.5s ease-out infinite; transform-origin: 50% 100%; }
+.esc-pedt-sombra { animation: esc-pedt-sombra 6.5s ease-out infinite; }
+.esc-pedt-chispa { animation: esc-pedt-chispa 6.5s infinite; }
