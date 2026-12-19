@@ -13,6 +13,7 @@ import { EscenaRegalos, EscenaCosmeticos } from './EscenasRegalosCosmeticos'
 import { EscenaFloreria, EscenaMateriales } from './EscenasFloreriaMateriales'
 import { EscenaPeluqueria, EscenaBarberia } from './EscenasPelo'
 import { EscenaSpa, EscenaUnas } from './EscenasBelleza'
+import { EscenaPasteleria, EscenaMascotas } from './EscenasPasteleriaMascotas'
 
 /*
   Ilustraciones animadas de los rubros (SVG propio, sin imágenes de stock).
@@ -540,6 +541,7 @@ export const ESCENAS = {
   pollo: EscenaPollo,
   postres: EscenaPostres,
   panaderia: EscenaPanaderia,
+  pasteleria: EscenaPasteleria,
   heladeria: EscenaHeladeria,
   jugueria: EscenaJugueria,
   cafeteria: EscenaCafeteria,
@@ -560,6 +562,7 @@ export const ESCENAS = {
   barberia: EscenaBarberia,
   spa: EscenaSpa,
   unas: EscenaUnas,
+  mascotas: EscenaMascotas,
   academia: EscenaAcademia,
 } as const
 
